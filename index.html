@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<title>Malla RRII UCASAL</title>
+
+<style>
+
+body{
+font-family: "Segoe UI";
+background:linear-gradient(135deg,#ffd6ec,#cfefff);
+margin:0;
+padding:20px;
+}
+
+h1{
+text-align:center;
+}
+
+.progress-container{
+background:white;
+border-radius:20px;
+overflow:hidden;
+margin:20px auto;
+width:90%;
+box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+
+.progress-bar{
+height:25px;
+background:linear-gradient(90deg,#ff8fcf,#7ed0ff);
+width:0%;
+text-align:center;
+color:white;
+font-weight:bold;
+line-height:25px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:25px;
+max-width:1200px;
+margin:auto;
+}
+
+.year{
+grid-column:1 / span 2;
+font-size:22px;
+margin-top:20px;
+}
+
+.semester{
+background:white;
+border-radius:15px;
+padding:15px;
+box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+.subject{
+padding:10px;
+margin:6px 0;
+border-radius:10px;
+cursor:pointer;
+background:#eaf8ff;
+transition:0.2s;
+}
+
+.subject:hover{
+transform:scale(1.03);
+}
+
+.subject.locked{
+background:#ddd;
+cursor:not-allowed;
+}
+
+.subject.done{
+background:#ff9bd2;
+color:white;
+}
+
+.credit{
+font-size:12px;
+opacity:0.7;
+display:block;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Malla Interactiva Relaciones Internacionales</h1>
+
+<div class="progress-container">
+<div id="progress" class="progress-bar">0%</div>
+</div>
+
+<div class="grid">
+
+<div class="year">1° Año</div>
+
+<div class="semester">
+
+<h3>1° Semestre</h3>
+
+<div class="subject" data-id="eco" data-credits="45">Economía<span class="credit">45 créditos</span></div>
+
+<div class="subject" data-id="fil1" data-credits="5">Filosofía I<span class="credit">5 créditos</span></div>
+
+<div class="subject" data-id="histm" data-credits="10">Historia del Mundo Contemporáneo<span class="credit">10 créditos</span></div>
+
+<div class="subject" data-id="polintro" data-credits="60">Introducción a la Ciencia Política<span class="credit">60 créditos</span></div>
+
+<div class="subject" data-id="riintro" data-credits="60">Introducción a las Relaciones Internacionales<span class="credit">60 créditos</span></div>
+
+<div class="subject" data-id="tic" data-credits="35">Tecnologías de la Información y Comunicación<span class="credit">35 créditos</span></div>
+
+</div>
+
+<div class="semester">
+
+<h3>2° Semestre</h3>
+
+<div class="subject locked" data-id="cpol" data-req="polintro" data-credits="60">Ciencia Política<span class="credit">60 créditos</span></div>
+
+<div class="subject locked" data-id="fil2" data-req="fil1" data-credits="5">Filosofía II<span class="credit">5 créditos</span></div>
+
+<div class="subject locked" data-id="histlat" data-req="histm" data-credits="10">Historia Contemporánea de América Latina<span class="credit">10 créditos</span></div>
+
+<div class="subject" data-id="eng1" data-credits="18">Inglés I<span class="credit">18 créditos</span></div>
+
+<div class="subject" data-id="derintro" data-credits="60">Introducción al Derecho<span class="credit">60 créditos</span></div>
+
+<div class="subject locked" data-id="sisint" data-req="riintro" data-credits="60">Introducción al Sistema Internacional<span class="credit">60 créditos</span></div>
+
+<div class="subject" data-id="talleroratoria" data-credits="15">Taller de Escritura y Oratoria<span class="credit">15 créditos</span></div>
+
+</div>
+
+
+<div class="year">2° Año</div>
+
+<div class="semester">
+
+<h3>1° Semestre</h3>
+
+<div class="subject locked" data-id="geoeco" data-req="eco" data-credits="4">Geografía Económica<span class="credit">4 créditos</span></div>
+
+<div class="subject locked" data-id="histarg" data-req="histlat" data-credits="10">Historia Argentina Contemporánea<span class="credit">10 créditos</span></div>
+
+<div class="subject locked" data-id="eng2" data-req="eng1" data-credits="18">Inglés II<span class="credit">18 créditos</span></div>
+
+<div class="subject locked" data-id="ri1" data-req="sisint" data-credits="60">Relaciones Internacionales I<span class="credit">60 créditos</span></div>
+
+<div class="subject locked" data-id="teo1" data-req="fil2" data-credits="0">Teología I<span class="credit">0 créditos</span></div>
+
+</div>
+
+<div class="semester">
+
+<h3>2° Semestre</h3>
+
+<div class="subject locked" data-id="polcomp" data-req="cpol" data-credits="60">Análisis de Política Comparada<span class="credit">60 créditos</span></div>
+
+<div class="subject locked" data-id="const" data-req="derintro" data-credits="60">Derecho Constitucional<span class="credit">60 créditos</span></div>
+
+<div class="subject locked" data-id="dip" data-req="derintro" data-credits="60">Derecho Internacional Público<span class="credit">60 créditos</span></div>
+
+<div class="subject locked" data-id="ecointern" data-req="eco" data-credits="45">Economía Internacional<span class="credit">45 créditos</span></div>
+
+<div class="subject locked" data-id="met1" data-req="talleroratoria" data-credits="9">Metodología Investigación I<span class="credit">9 créditos</span></div>
+
+<div class="subject locked" data-id="teo2" data-req="teo1" data-credits="0">Teología II<span class="credit">0 créditos</span></div>
+
+</div>
+
+
+<div class="year">3° Año</div>
+
+<div class="semester">
+
+<h3>1° Semestre</h3>
+
+<div class="subject locked" data-id="met2" data-req="met1" data-credits="9">Metodología Investigación II<span class="credit">9 créditos</span></div>
+
+<div class="subject locked" data-id="orgint" data-req="dip" data-credits="60">Organizaciones Internacionales<span class="credit">60 créditos</span></div>
+
+<div class="subject locked" data-id="psc1" data-req="teo2" data-credits="0">Pensamiento Social Cristiano I<span class="credit">0 créditos</span></div>
+
+<div class="subject locked" data-id="ddhh" data-req="const" data-credits="60">Sistemas de Protección de DDHH<span class="credit">60 créditos</span></div>
+
+<div class="subject locked" data-id="socio" data-req="polcomp" data-credits="20">Sociología<span class="credit">20 créditos</span></div>
+
+<div class="subject locked" data-id="teoriari1" data-req="ri1" data-credits="60">Teoría de las RRII I<span class="credit">60 créditos</span></div>
+
+</div>
+
+<div class="semester">
+
+<h3>2° Semestre</h3>
+
+<div class="subject locked" data-id="estrategia" data-req="polcomp" data-credits="50">Estrategia<span class="credit">50 créditos</span></div>
+
+<div class="subject locked" data-id="negocios" data-req="ecointern" data-credits="45">Negocios Internacionales<span class="credit">45 créditos</span></div>
+
+<div class="subject locked" data-id="psc2" data-req="psc1" data-credits="0">Pensamiento Social Cristiano II<span class="credit">0 créditos</span></div>
+
+<div class="subject locked" data-id="ri2" data-req="ri1" data-credits="60">Relaciones Internacionales II<span class="credit">60 créditos</span></div>
+
+<div class="subject locked" data-id="teoriari2" data-req="teoriari1" data-credits="60">Teoría de las RRII II<span class="credit">60 créditos</span></div>
+
+</div>
+
+
+<div class="year">4° Año</div>
+
+<div class="semester">
+
+<h3>1° Semestre</h3>
+
+<div class="subject locked" data-id="proyectos" data-req="met2" data-credits="50">Formulación y Evaluación de Proyectos<span class="credit">50 créditos</span></div>
+
+<div class="subject locked" data-id="geopol" data-req="ri2" data-credits="4">Geopolítica<span class="credit">4 créditos</span></div>
+
+<div class="subject locked" data-id="pexterior" data-req="ri2" data-credits="60">Política Exterior Argentina<span class="credit">60 créditos</span></div>
+
+<div class="subject locked" data-id="socorg" data-req="socio" data-credits="20">Sociología de las Organizaciones<span class="credit">20 créditos</span></div>
+
+<div class="subject locked" data-id="etica" data-req="psc2" data-credits="5">Ética Profesional<span class="credit">5 créditos</span></div>
+
+</div>
+
+<div class="semester">
+
+<h3>2° Semestre</h3>
+
+<div class="subject">Suficiencia Idiomática Inglés B2<span class="credit">18 créditos</span></div>
+
+<div class="subject">Trabajo Final<span class="credit">9 créditos</span></div>
+
+<div class="subject locked" data-req="ri2">Agenda Internacional<span class="credit">60 créditos</span></div>
+
+<div class="subject locked" data-req="socio">Antropología Social<span class="credit">5 créditos</span></div>
+
+<div class="subject locked" data-req="orgint">Integración y Cooperación Internacional<span class="credit">45 créditos</span></div>
+
+<div class="subject locked" data-req="teo2">Taller de Trabajo Final<span class="credit">9 créditos</span></div>
+
+</div>
+
+</div>
+
+
+<script>
+
+let subjects=document.querySelectorAll(".subject");
+
+subjects.forEach(s=>{
+
+s.addEventListener("click",()=>{
+
+if(s.classList.contains("locked"))return;
+
+s.classList.toggle("done");
+
+saveProgress();
+updateUnlock();
+updateBar();
+
+})
+
+})
+
+function updateUnlock(){
+
+subjects.forEach(s=>{
+
+let req=s.dataset.req;
+
+if(!req)return;
+
+let r=document.querySelector(`[data-id="${req}"]`);
+
+if(r && r.classList.contains("done")){
+
+s.classList.remove("locked");
+
+}
+
+})
+
+}
+
+function updateBar(){
+
+let total=0;
+let done=0;
+
+subjects.forEach(s=>{
+
+let c=parseInt(s.dataset.credits||0);
+
+total+=c;
+
+if(s.classList.contains("done"))done+=c;
+
+})
+
+let p=Math.round((done/total)*100);
+
+let bar=document.getElementById("progress");
+
+bar.style.width=p+"%";
+bar.innerText=p+"%";
+
+}
+
+function saveProgress(){
+
+let done=[];
+
+subjects.forEach(s=>{
+if(s.classList.contains("done")){
+done.push(s.dataset.id);
+}
+})
+
+localStorage.setItem("malla",JSON.stringify(done));
+
+}
+
+function loadProgress(){
+
+let saved=JSON.parse(localStorage.getItem("malla")||"[]");
+
+saved.forEach(id=>{
+let s=document.querySelector(`[data-id="${id}"]`);
+if(s)s.classList.add("done");
+})
+
+}
+
+loadProgress();
+updateUnlock();
+updateBar();
+
+</script>
+
+</body>
+</html>
